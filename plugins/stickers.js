@@ -32,8 +32,8 @@ const TARGET_STATIC = 280 * 1024;
 const WAVEFORM_BARS = 32;
 const FONT_SIZE = 48;
 const MAX_CHARS_PER_LINE = 13;
-const PACK_NAME = 'OPglobalBOT';
-const DEFAULT_PUBLISHER = 'ᴏɴᴇ ᴘɪᴇᴄᴇ ɢʟᴏʙᴀʟ ʙᴏᴛ';
+const PACK_NAME = 'NoxVeil Bot';
+const DEFAULT_PUBLISHER = 'NoxVeil Bot';
 
 const IMAGE_EXT = {
   'image/jpeg': 'jpg', 'image/jpg': 'jpg', 'image/png': 'png',
