@@ -85,7 +85,7 @@ async function printBanner() {
     .replace(/no instalado|sin respuesta/g, (m) => paint('33', m));
   const row = (label, value) => wrap(value, columns && columns - 12)
     .map((part, i) => `${bar('│')} ${(i ? '' : label).padEnd(10)}${status(part)}`);
-  const title = wrap(`BotStickers${version()}`, columns && columns - 3)
+  const title = wrap(`NoxVeil Stickers${version()}`, columns && columns - 3)
     .map((part, i) => `${bar(i ? '│ ' : '╭─')} ${part}`);
   console.log([
     ...title,
