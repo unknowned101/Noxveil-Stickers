@@ -89,6 +89,7 @@ El menú permite:
 5. Instalar soporte para enlaces.
 6. Eliminar la instalación local del teléfono.
 7. Ver el registro.
+8. Buscar actualizaciones.
 8. Buscar actualizaciones y confirmar si quieres instalarlas.
 
 Comandos directos (también funcionan desde una sesión nueva de Termux):
@@ -114,7 +115,7 @@ Ejecuta el comprobador desde cualquier sesión de Termux:
 cd ~/NoxVeil-Stickers && bash manage.sh update
 ```
 
-NoxVeil consulta GitHub, muestra los commits nuevos y pregunta si quieres actualizar. Si respondes `s`, detiene el bot si estaba activo, descarga los cambios, actualiza las dependencias de Node.js cuando cambian y vuelve a iniciar el bot. Si respondes `n` o presionas Enter, no modifica nada. Si el bot estaba detenido, permanece detenido.
+NoxVeil consulta GitHub y primero informa si no hay novedades o si hay commits nuevos. Si hay actualizaciones, muestra los commits y pregunta si quieres instalarlas. Si respondes `s`, detiene el bot si estaba activo, descarga los cambios, actualiza las dependencias de Node.js cuando cambian y vuelve a iniciar el bot. Si respondes `n` o presionas Enter, no modifica nada. Si Git necesita sobrescribir cambios locales, aborta sin descartarlos y muestra cómo revisarlos. Si el bot estaba detenido, permanece detenido.
 
 ## Requisitos
 
