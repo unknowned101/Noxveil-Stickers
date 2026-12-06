@@ -150,12 +150,6 @@ do_update() {
     return 1
   fi
 
-  if [ -n "$(git status --porcelain)" ]; then
-    echo "Hay cambios locales en los archivos del proyecto."
-    echo "Por seguridad no voy a sobrescribirlos. Guarda o revisa esos cambios y vuelve a intentar."
-    return 1
-  fi
-
   behind="$(git rev-list --count "HEAD..origin/$branch")" || return 1
   ahead="$(git rev-list --count "origin/$branch..HEAD")" || return 1
 
@@ -198,10 +192,19 @@ do_update() {
     do_stop
   fi
 
+  if [ -n "$(git status --porcelain)" ]; then
+    echo ""
+    echo "Aviso: hay cambios locales en estos archivos:"
+    git status --short
+    echo "Git intentará actualizar solo si puede conservar esos cambios sin sobrescribirlos."
+  fi
+
   if ! git pull --ff-only origin "$branch"; then
-    echo "No se pudo completar la actualización. Revisa el estado de Git."
+    echo "No se pudo completar la actualización."
+    echo "Puede haber cambios locales que entren en conflicto con los archivos nuevos."
+    echo "No se han descartado tus cambios locales. Revísalos con: cd ~/NoxVeil-Stickers && git status --short"
     if [ "$was_running" -eq 1 ]; then
-      echo "Intentando volver a iniciar la versión local..."
+      echo "Intentando volver a iniciar el bot..."
       do_start
     fi
     return 1
