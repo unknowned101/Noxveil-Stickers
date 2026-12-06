@@ -61,9 +61,12 @@ INSTALAR EN TERMUX
 
 5. MENÚ DE CONTROL
 
+   IMPORTANTE: si abres una sesión nueva de Termux, incluye al principio
+   "cd ~/NoxVeil-Stickers &&" para que funcione aunque estés en otra carpeta.
+
    Abre el menú:
 
-     bash manage.sh
+     cd ~/NoxVeil-Stickers && bash manage.sh
 
    Opciones:
      1. Activar / iniciar bot
@@ -75,24 +78,24 @@ INSTALAR EN TERMUX
      7. Ver registro
      0. Salir
 
-   También hay comandos directos:
+   Comandos directos desde cualquier sesión:
 
-     bash manage.sh start
-     bash manage.sh stop
-     bash manage.sh restart
-     bash manage.sh status
-     bash manage.sh links
-     bash manage.sh logs
-     bash manage.sh delete
+     cd ~/NoxVeil-Stickers && bash manage.sh start
+     cd ~/NoxVeil-Stickers && bash manage.sh stop
+     cd ~/NoxVeil-Stickers && bash manage.sh restart
+     cd ~/NoxVeil-Stickers && bash manage.sh status
+     cd ~/NoxVeil-Stickers && bash manage.sh links
+     cd ~/NoxVeil-Stickers && bash manage.sh logs
+     cd ~/NoxVeil-Stickers && bash manage.sh delete
 
 6. ACTUALIZAR
 
-   cd ~/NoxVeil-Stickers
-   git pull
+     cd ~/NoxVeil-Stickers && git pull
+     cd ~/NoxVeil-Stickers && bash manage.sh restart
 
 7. DESINSTALAR
 
-   bash manage.sh delete
+     cd ~/NoxVeil-Stickers && bash manage.sh delete
 
    Esto elimina la carpeta del proyecto y la sesión guardada en el
    teléfono, pero NO elimina el repositorio de GitHub. Para desvincular
