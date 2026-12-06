@@ -5,9 +5,8 @@ ROOT="$(cd "$(dirname "$0")" && pwd -P)"
 echo "NoxVeil Stickers - instalación del soporte para enlaces"
 
 if [ -n "$PREFIX" ] && [ -x "$PREFIX/bin/pkg" ]; then
-  if ! command -v python >/dev/null 2>&1; then
-    pkg install -y python || exit 1
-  fi
+  # En versiones recientes de Termux, pip se distribuye en un paquete separado.
+  pkg install -y python python-pip || exit 1
 fi
 
 if ! command -v python >/dev/null 2>&1; then
