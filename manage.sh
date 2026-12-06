@@ -133,7 +133,7 @@ do_update() {
   }
 
   cd "$ROOT" || return 1
-  local branch old_head behind ahead answer was_running=0 changed_deps=0
+  local branch old_head behind ahead answer was_running=0 changed_deps=0 changed_files
   branch="$(git symbolic-ref --quiet --short HEAD 2>/dev/null)" || {
     echo "No se pudo identificar la rama actual."
     return 1
@@ -207,86 +207,10 @@ do_update() {
     return 1
   fi
 
-  if git diff --name-only "$old_head" HEAD | grep -Eq '^(package\.json|package-lock\.json)
-  case "$ROOT" in
-    "$HOME/NoxVeil-Stickers"|"$HOME/Noxveil-Stickers") ;;
-    *)
-      echo "Por seguridad, solo se permite eliminar la carpeta NoxVeil-Stickers directamente dentro de HOME."
-      echo "Carpeta detectada: $ROOT"
-      return 1
-      ;;
+  changed_files="$(git diff --name-only "$old_head" HEAD)"
+  case "$changed_files" in
+    *package.json*|*package-lock.json*) changed_deps=1 ;;
   esac
-
-  echo "Esto eliminará de este teléfono:"
-  echo "- El código descargado de NoxVeil."
-  echo "- La sesión local vinculada de WhatsApp."
-  echo "- La configuración y los registros locales."
-  echo "No elimina el repositorio de GitHub."
-  printf "Escribe BORRAR para confirmar: "
-  read -r confirm
-  [ "$confirm" = "BORRAR" ] || {
-    echo "Cancelado."
-    return 0
-  }
-
-  do_stop
-  cd "$HOME" || return 1
-  rm -rf -- "$ROOT"
-  echo "NoxVeil se eliminó de este teléfono."
-  echo "Para desvincular el teléfono de WhatsApp, revisa Dispositivos vinculados desde WhatsApp."
-  exit 0
-}
-
-do_menu() {
-  while true; do
-    echo ""
-    echo "╭────── NOXVEIL STICKERS ──────"
-    echo "  1. Activar / iniciar bot"
-    echo "  2. Detener bot"
-    echo "  3. Reiniciar bot"
-    echo "  4. Ver estado"
-    echo "  5. Instalar soporte para enlaces"
-    echo "  6. Eliminar bot de este teléfono"
-    echo "  7. Ver registro"
-    echo "  0. Salir"
-    echo "╰─────────────────────────────"
-    printf "Selecciona una opción: "
-    read -r choice
-    case "$choice" in
-      1) do_start ;;
-      2) do_stop ;;
-      3) do_stop; do_start ;;
-      4) do_status ;;
-      5) do_links ;;
-      6) do_delete ;;
-      7)
-        if [ -f "$LOGFILE" ]; then tail -n 60 -f "$LOGFILE"; else echo "Todavía no hay registro."; fi
-        ;;
-      0) echo "Listo."; return 0 ;;
-      *) echo "Opción no válida." ;;
-    esac
-  done
-}
-
-case "${1:-menu}" in
-  start|activar) do_start ;;
-  stop|detener) do_stop ;;
-  restart|reiniciar) do_stop; do_start ;;
-  status|estado) do_status ;;
-  links|enlaces) do_links ;;
-  delete|eliminar) do_delete ;;
-  logs|registro)
-    [ -f "$LOGFILE" ] && tail -n 60 -f "$LOGFILE" || echo "Todavía no hay registro."
-    ;;
-  menu|"") do_menu ;;
-  *)
-    echo "Uso: bash manage.sh [start|stop|restart|status|links|update|delete|logs]"
-    exit 2
-    ;;
-esac
-; then
-    changed_deps=1
-  fi
 
   if [ "$changed_deps" -eq 1 ]; then
     echo "Se actualizaron dependencias. Instalando los paquetes de Node.js..."
@@ -305,7 +229,6 @@ esac
     echo "El bot estaba detenido. Puedes iniciarlo con: cd ~/NoxVeil-Stickers && bash manage.sh start"
   fi
 }
-
 do_delete() {
   case "$ROOT" in
     "$HOME/NoxVeil-Stickers"|"$HOME/Noxveil-Stickers") ;;
@@ -347,6 +270,7 @@ do_menu() {
     echo "  5. Instalar soporte para enlaces"
     echo "  6. Eliminar bot de este teléfono"
     echo "  7. Ver registro"
+    echo "  8. Buscar actualizaciones"
     echo "  0. Salir"
     echo "╰─────────────────────────────"
     printf "Selecciona una opción: "
@@ -361,6 +285,7 @@ do_menu() {
       7)
         if [ -f "$LOGFILE" ]; then tail -n 60 -f "$LOGFILE"; else echo "Todavía no hay registro."; fi
         ;;
+      8) do_update ;;
       0) echo "Listo."; return 0 ;;
       *) echo "Opción no válida." ;;
     esac
@@ -373,13 +298,14 @@ case "${1:-menu}" in
   restart|reiniciar) do_stop; do_start ;;
   status|estado) do_status ;;
   links|enlaces) do_links ;;
+  update|actualizar|check-updates) do_update ;;
   delete|eliminar) do_delete ;;
   logs|registro)
     [ -f "$LOGFILE" ] && tail -n 60 -f "$LOGFILE" || echo "Todavía no hay registro."
     ;;
   menu|"") do_menu ;;
   *)
-    echo "Uso: bash manage.sh [start|stop|restart|status|links|delete|logs]"
+    echo "Uso: bash manage.sh [start|stop|restart|status|links|update|delete|logs]"
     exit 2
     ;;
 esac
