@@ -31,8 +31,8 @@ Instala Termux desde una fuente confiable y ejecuta:
 ```bash
 pkg update -y && pkg upgrade -y
 pkg install -y git
-git clone https://github.com/unknowned101/Noxveil-Stickers.git
-cd Noxveil-Stickers
+git clone https://github.com/unknowned101/Noxveil-Stickers.git ~/NoxVeil-Stickers
+cd ~/NoxVeil-Stickers
 ```
 
 Elige **una** modalidad:
