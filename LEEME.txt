@@ -27,10 +27,10 @@ INSTALAR EN TERMUX
 3. Elige UNA de estas instalaciones:
 
    A) BOT BÁSICO (sin descargar desde enlaces):
-      bash start.sh
+      cd ~/NoxVeil-Stickers && bash start.sh
 
    B) BOT COMPLETO (con stickers desde enlaces):
-      bash start.sh --links
+      cd ~/NoxVeil-Stickers && bash start.sh --links
 
    La modalidad completa instala yt-dlp e Instaloader en un entorno
    Python local. yt-dlp sirve para TikTok, YouTube, Pinterest,
@@ -58,6 +58,9 @@ INSTALAR EN TERMUX
 
    Después escribe tu número personal para que el bot te reconozca
    como dueño. Usa el código de país y no compartas el QR ni el código.
+   En nuevas vinculaciones aparecerá como Chrome (NoxVeil Bot). Si hay
+   una sesión antigua como Chrome (Ubuntu), elimínala en Dispositivos
+   vinculados y vuelve a vincular para que se actualice el nombre.
 
 5. MENÚ DE CONTROL
 
