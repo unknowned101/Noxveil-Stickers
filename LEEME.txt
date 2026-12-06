@@ -79,6 +79,7 @@ INSTALAR EN TERMUX
      5. Instalar soporte para enlaces
      6. Eliminar bot de este teléfono
      7. Ver registro
+     8. Buscar actualizaciones
      0. Salir
 
    Comandos directos desde cualquier sesión:
@@ -89,9 +90,19 @@ INSTALAR EN TERMUX
      cd ~/NoxVeil-Stickers && bash manage.sh status
      cd ~/NoxVeil-Stickers && bash manage.sh links
      cd ~/NoxVeil-Stickers && bash manage.sh logs
+     cd ~/NoxVeil-Stickers && bash manage.sh update
      cd ~/NoxVeil-Stickers && bash manage.sh delete
 
-6. ACTUALIZAR
+6. BUSCAR ACTUALIZACIONES
+
+     cd ~/NoxVeil-Stickers && bash manage.sh update
+
+   El bot consulta GitHub, muestra los cambios nuevos y pregunta si
+   quieres instalarlos. Escribe s para aceptar o n / Enter para cancelar.
+   Si el bot estaba activo, se detiene durante la actualización y luego
+   se vuelve a iniciar. Si estaba detenido, permanece detenido.
+
+7. ACTUALIZAR MANUALMENTE (OPCIONAL)
 
      cd ~/NoxVeil-Stickers && git pull
      cd ~/NoxVeil-Stickers && bash manage.sh restart
