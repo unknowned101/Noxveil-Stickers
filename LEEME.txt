@@ -97,10 +97,12 @@ INSTALAR EN TERMUX
 
      cd ~/NoxVeil-Stickers && bash manage.sh update
 
-   El bot consulta GitHub, muestra los cambios nuevos y pregunta si
-   quieres instalarlos. Escribe s para aceptar o n / Enter para cancelar.
-   Si el bot estaba activo, se detiene durante la actualización y luego
-   se vuelve a iniciar. Si estaba detenido, permanece detenido.
+   El bot consulta GitHub y primero informa si está actualizado o si
+   hay commits nuevos. Si hay novedades, muestra los cambios y pregunta
+   si quieres instalarlos. Escribe s para aceptar o n / Enter para cancelar.
+   Si hay cambios locales incompatibles, Git cancela sin borrarlos.
+   Si el bot estaba activo, se reinicia tras actualizar; si estaba
+   detenido, permanece detenido.
 
 7. ACTUALIZAR MANUALMENTE (OPCIONAL)
 
