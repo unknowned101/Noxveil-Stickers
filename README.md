@@ -70,10 +70,12 @@ No compartas el código, el QR ni la carpeta `baileys_auth_info`. Esa carpeta co
 
 ## Activar, detener y administrar el bot
 
+**Importante:** cada vez que abras una sesión nueva de Termux, puedes ejecutar los comandos desde cualquier carpeta usando el prefijo `cd ~/NoxVeil-Stickers &&`. No hace falta entrar manualmente a la carpeta primero.
+
 Abre el menú de administración:
 
 ```bash
-bash manage.sh
+cd ~/NoxVeil-Stickers && bash manage.sh
 ```
 
 El menú permite:
@@ -86,15 +88,16 @@ El menú permite:
 6. Eliminar la instalación local del teléfono.
 7. Ver el registro.
 
-También puedes ejecutar directamente:
+Comandos directos (también funcionan desde una sesión nueva de Termux):
 
 ```bash
-bash manage.sh start
-bash manage.sh stop
-bash manage.sh restart
-bash manage.sh status
-bash manage.sh logs
-bash manage.sh delete
+cd ~/NoxVeil-Stickers && bash manage.sh start
+cd ~/NoxVeil-Stickers && bash manage.sh stop
+cd ~/NoxVeil-Stickers && bash manage.sh restart
+cd ~/NoxVeil-Stickers && bash manage.sh status
+cd ~/NoxVeil-Stickers && bash manage.sh links
+cd ~/NoxVeil-Stickers && bash manage.sh logs
+cd ~/NoxVeil-Stickers && bash manage.sh delete
 ```
 
 La eliminación borra la carpeta local del teléfono y la sesión guardada ahí; no borra el repositorio de GitHub. Para revocar el dispositivo vinculado, entra en WhatsApp > Dispositivos vinculados y cierra esa sesión.
@@ -102,11 +105,11 @@ La eliminación borra la carpeta local del teléfono y la sesión guardada ahí;
 ## Actualizar NoxVeil
 
 ```bash
-cd ~/NoxVeil-Stickers
-git pull
+cd ~/NoxVeil-Stickers && git pull
+cd ~/NoxVeil-Stickers && bash manage.sh restart
 ```
 
-Después detén y vuelve a iniciar el bot para aplicar los cambios.
+El segundo comando reinicia el bot para aplicar los cambios.
 
 ## Requisitos
 
