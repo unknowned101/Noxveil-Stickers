@@ -1,6 +1,23 @@
 #!/data/data/com.termux/files/usr/bin/bash
 cd "$(dirname "$0")" || exit 1
 
+INSTALL_LINK_TOOLS=0
+case "$1" in
+  --links|links|--full) INSTALL_LINK_TOOLS=1 ;;
+  ""|--normal|normal) ;;
+  -h|--help)
+    echo "Uso: bash start.sh [--normal|--links]"
+    echo "  --normal  Instala e inicia el bot básico."
+    echo "  --links   Instala el bot y también yt-dlp e Instaloader para enlaces."
+    exit 0
+    ;;
+  *)
+    echo "Opción desconocida: $1"
+    echo "Usa: bash start.sh [--normal|--links]"
+    exit 2
+    ;;
+esac
+
 IS_TERMUX=0
 [ -n "$PREFIX" ] && [ "${PREFIX#*com.termux}" != "$PREFIX" ] && IS_TERMUX=1
 
@@ -106,37 +123,21 @@ if ! ffmpeg -hide_banner -encoders 2>/dev/null | grep -q libwebp; then
   echo "ffmpeg no tiene libwebp, los stickers no van a funcionar."
 fi
 
+if [ "$INSTALL_LINK_TOOLS" = 1 ]; then
+  bash "$HERE/install-links.sh" || exit 1
+fi
+
+if [ -x "$HERE/.venv/bin/yt-dlp" ]; then
+  export YTDLP_PATH="$HERE/.venv/bin/yt-dlp"
+  export INSTALOADER_PATH="$HERE/.venv/bin/instaloader"
+  export PATH="$HERE/.venv/bin:$PATH"
+fi
+
 if ! command -v yt-dlp >/dev/null && [ ! -x bin/yt-dlp ] && [ -z "$YTDLP_PATH" ]; then
-  if [ "$IS_TERMUX" = 1 ]; then
-    echo "Opcional: para hacer stickers desde links (#s <link>) instala yt-dlp: pkg install -y python && pip install -U yt-dlp"
-  else
-    echo "Opcional: para hacer stickers desde links (#s <link>) instala yt-dlp."
-  fi
+  echo "Soporte de enlaces no instalado. Para activarlo: bash start.sh --links"
 fi
-
-YTDLP_BIN="${YTDLP_PATH:-$( [ -x bin/yt-dlp ] && echo bin/yt-dlp || command -v yt-dlp)}"
-if [ -n "$YTDLP_BIN" ]; then
-  YTDLP_VER=$("$YTDLP_BIN" --version 2>/dev/null | head -1)
-  YTDLP_DATE=$(echo "$YTDLP_VER" | grep -oE '^[0-9]{4}\.[0-9]{2}\.[0-9]{2}' | tr -d .)
-  if [ -n "$YTDLP_DATE" ]; then
-    AGE_DAYS=$(node -e 'const d=process.argv[1];console.log(Math.floor((Date.now()-Date.UTC(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6,8)))/864e5))' "$YTDLP_DATE" 2>/dev/null)
-    if [ "${AGE_DAYS:-0}" -gt 60 ]; then
-      echo "Tu yt-dlp ($YTDLP_VER) está viejo y YouTube puede bloquearlo."
-      if [ "$IS_TERMUX" = 1 ]; then
-        echo "Actualízalo con: pip install -U yt-dlp"
-      else
-        echo "Actualízalo con: pip install -U yt-dlp  (o winget upgrade yt-dlp.yt-dlp)"
-      fi
-    fi
-  fi
-fi
-
 if ! command -v instaloader >/dev/null && [ ! -x bin/instaloader ] && [ -z "$INSTALOADER_PATH" ]; then
-  if [ "$IS_TERMUX" = 1 ]; then
-    echo "Opcional: para stickers desde links de Instagram instala instaloader: pkg install -y python && pip install instaloader"
-  else
-    echo "Opcional: para stickers desde links de Instagram instala instaloader: pip install instaloader"
-  fi
+  echo "Instagram requiere Instaloader. Para instalarlo junto con yt-dlp: bash start.sh --links"
 fi
 
 MISSING=$(node -e '
