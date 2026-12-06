@@ -1,0 +1,13 @@
+node_modules/
+baileys_auth_info/
+config/owners.json
+qr.txt
+logs/
+temp/
+*.log
+*.zip
+*.mp4
+bin/
+config/settings.json
+config/soundStickers.json
+config/update.json
