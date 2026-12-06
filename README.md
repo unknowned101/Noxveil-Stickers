@@ -89,6 +89,7 @@ El menú permite:
 5. Instalar soporte para enlaces.
 6. Eliminar la instalación local del teléfono.
 7. Ver el registro.
+8. Buscar actualizaciones y confirmar si quieres instalarlas.
 
 Comandos directos (también funcionan desde una sesión nueva de Termux):
 
@@ -99,19 +100,21 @@ cd ~/NoxVeil-Stickers && bash manage.sh restart
 cd ~/NoxVeil-Stickers && bash manage.sh status
 cd ~/NoxVeil-Stickers && bash manage.sh links
 cd ~/NoxVeil-Stickers && bash manage.sh logs
+cd ~/NoxVeil-Stickers && bash manage.sh update
 cd ~/NoxVeil-Stickers && bash manage.sh delete
 ```
 
 La eliminación borra la carpeta local del teléfono y la sesión guardada ahí; no borra el repositorio de GitHub. Para revocar el dispositivo vinculado, entra en WhatsApp > Dispositivos vinculados y cierra esa sesión.
 
-## Actualizar NoxVeil
+## Buscar e instalar actualizaciones
+
+Ejecuta el comprobador desde cualquier sesión de Termux:
 
 ```bash
-cd ~/NoxVeil-Stickers && git pull
-cd ~/NoxVeil-Stickers && bash manage.sh restart
+cd ~/NoxVeil-Stickers && bash manage.sh update
 ```
 
-El segundo comando reinicia el bot para aplicar los cambios.
+NoxVeil consulta GitHub, muestra los commits nuevos y pregunta si quieres actualizar. Si respondes `s`, detiene el bot si estaba activo, descarga los cambios, actualiza las dependencias de Node.js cuando cambian y vuelve a iniciar el bot. Si respondes `n` o presionas Enter, no modifica nada. Si el bot estaba detenido, permanece detenido.
 
 ## Requisitos
 
