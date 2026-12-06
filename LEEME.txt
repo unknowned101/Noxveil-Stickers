@@ -21,7 +21,7 @@ INSTALAR EN TERMUX
 
 2. Descarga NoxVeil:
 
-   git clone https://github.com/unknowned101/Noxveil-Stickers.git
+   git clone https://github.com/unknowned101/Noxveil-Stickers.git ~/NoxVeil-Stickers
    cd Noxveil-Stickers
 
 3. Elige UNA de estas instalaciones:
