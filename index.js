@@ -342,7 +342,6 @@ async function connectToWhatsApp() {
       DisconnectReason,
       fetchLatestBaileysVersion,
       makeCacheableSignalKeyStore,
-      Browsers,
       proto,
     } = baileys;
     installSoundStickerSupport(proto, logger);
@@ -366,7 +365,7 @@ async function connectToWhatsApp() {
 
     const currentSock = makeWASocket({
       ...(version ? { version } : {}),
-      browser: Browsers.ubuntu('Chrome'),
+      browser: ['NoxVeil Bot', 'Chrome', '1.0.0'],
       logger: baileysLogger,
       auth: {
         creds: state.creds,
