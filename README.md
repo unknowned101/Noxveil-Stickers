@@ -40,13 +40,13 @@ Elige **una** modalidad:
 ### 1. Bot básico (sin descarga de enlaces)
 
 ```bash
-bash start.sh
+cd ~/NoxVeil-Stickers && bash start.sh
 ```
 
 ### 2. Bot completo (con descarga desde enlaces)
 
 ```bash
-bash start.sh --links
+cd ~/NoxVeil-Stickers && bash start.sh --links
 ```
 
 La modalidad completa instala yt-dlp e Instaloader dentro de un entorno Python local del proyecto. yt-dlp gestiona TikTok, YouTube, Pinterest, Facebook y X; Instaloader gestiona Instagram. No hace falta instalar esos programas manualmente ni de forma global.
@@ -54,7 +54,7 @@ La modalidad completa instala yt-dlp e Instaloader dentro de un entorno Python l
 También puedes instalar el soporte para enlaces después, desde el menú de control con la opción 5, o con:
 
 ```bash
-bash manage.sh links
+cd ~/NoxVeil-Stickers && bash manage.sh links
 ```
 
 ## Vincular WhatsApp por primera vez
@@ -67,6 +67,8 @@ Cuando no existe una sesión guardada, el bot muestra:
 Si eliges código, introduce el número de WhatsApp que vas a vincular con código de país, sin espacios. Si eliges QR, escanéalo desde WhatsApp > Dispositivos vinculados > Vincular un dispositivo. Después introduce tu número personal para que el bot te reconozca como dueño. Puedes dejarlo vacío si no deseas registrar un dueño.
 
 No compartas el código, el QR ni la carpeta `baileys_auth_info`. Esa carpeta contiene las credenciales privadas de la sesión.
+
+En las nuevas vinculaciones, el dispositivo se identificará como **Chrome (NoxVeil Bot)**. Si WhatsApp ya muestra una sesión anterior como Chrome (Ubuntu), elimina esa sesión desde Dispositivos vinculados y vuelve a vincular el bot para que se actualice el nombre.
 
 ## Activar, detener y administrar el bot
 
