@@ -30,7 +30,7 @@ if [ "$IS_TERMUX" = 1 ] && case "$HERE" in /storage/*|/sdcard/*|/mnt/*) true;; *
   fi
   mkdir -p "$DEST" && cp -r . "$DEST"/ && rm -rf "$DEST/node_modules" || { echo "No se pudo mover la carpeta."; exit 1; }
   echo "La carpeta se movió a $DEST"
-  exec bash "$DEST/start.sh"
+  exec bash "$DEST/start.sh" "$@"
 fi
 
 start_time() {
